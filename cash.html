@@ -7,7 +7,7 @@
     <title>Send money 💸</title>
     <meta name="description" content="Payment Links Luis">
 
-    <meta name="keywords" content="Luis, Paypal, Revolut, Wise, Bitcoin, IBAN">
+    <meta name="keywords" content="Luis, Wero, Revolut, Wise, Paypal, Bitcoin, IBAN">
     <meta name="robots" content="noindex, nofollow">
     <meta name="language" content="German">
     <meta name="author" content="Luis Rieke">
@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://luisrieke.com/cash">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Send money to Luis Rieke">
-    <meta property="og:description" content="PayPal, Revolut, Wise, Bitcoin or bank transfer — all payment links in one place.">
+    <meta property="og:description" content="Wero, Revolut, Wise, PayPal, Bitcoin or bank transfer — all payment links in one place.">
     <meta property="og:image" content="https://luisrieke.com/assets/images/og/cash.png">
 
     <!-- Twitter Meta Tags -->
@@ -32,7 +32,7 @@
     <meta property="twitter:domain" content="luisrieke.com">
     <meta property="twitter:url" content="https://luisrieke.com/cash">
     <meta name="twitter:title" content="Send money to Luis Rieke">
-    <meta name="twitter:description" content="PayPal, Revolut, Wise, Bitcoin or bank transfer — all payment links in one place.">
+    <meta name="twitter:description" content="Wero, Revolut, Wise, PayPal, Bitcoin or bank transfer — all payment links in one place.">
     <meta name="twitter:image" content="https://luisrieke.com/assets/images/og/cash.png">
 </head>
 
@@ -52,14 +52,15 @@
 
                 <header class="special">
 
-                    <h2>PayPal / Revolut / Wise</h2>
+                    <h2>Wero / Revolut / Wise / PayPal</h2>
                     <div class="payment-buttons">
-                        <a href="https://www.paypal.com/paypalme/luisrieke" class="calendar-button"
-                            id="paypalLink" target="_blank">PayPal / luisrieke</a>
+                        <button type="button" class="calendar-button" id="weroLink">Wero / phone number</button>
                         <a href="https://revolut.me/luisrieke" class="calendar-button" target="_blank">Revolut /
                             luisrieke</a>
                         <a href="https://wise.com/pay/me/luisraphaelr" class="calendar-button" target="_blank">Wise /
                             luisraphaelr</a>
+                        <a href="https://www.paypal.com/paypalme/luisrieke" class="calendar-button paypal-discouraged"
+                            id="paypalLink" target="_blank">PayPal / luisrieke</a>
                     </div>
 
                     <h2>Bitcoin</h2>
@@ -117,23 +118,35 @@
         <div class="qr-modal-backdrop" id="ppModalBackdrop"></div>
         <div class="qr-modal-content pp-modal-content">
             <button type="button" class="qr-modal-close" id="ppModalClose" aria-label="Close">×</button>
-            <p class="pp-step-count" id="ppStepCount">Step 1 of 3</p>
+            <p class="pp-step-count" id="ppStepCount">Step 1 of 4</p>
 
             <div class="pp-step" data-step="1">
-                <h3 id="ppModalTitle">Please send as "Friends and Family" 🙏</h3>
+                <h3 id="ppModalTitle">I'd prefer another payment method 🙏</h3>
+                <p>Honestly: <strong>please don't use PayPal</strong> if you can avoid it.</p>
+                <p>Despite the guide on the next steps, people keep sending money the wrong way on PayPal. This causes
+                    quite high fees, and sometimes the money doesn't arrive at all.</p>
+                <p>I'm really happy if you use <strong>Wero</strong> instead. It's free, instant and runs through
+                    European banks. All you need is my phone number.</p>
+                <button type="button" class="calendar-button pp-switch" id="ppUseWero">Use Wero instead →</button>
+                <p class="pp-note">Revolut, Wise and bank transfer work great too. Only continue if PayPal is really
+                    your only option.</p>
+            </div>
+
+            <div class="pp-step" data-step="2" hidden>
+                <h3>Please send as "Friends and Family"</h3>
                 <p>PayPal pre-selects <strong>"Goods and Services"</strong>, which charges me a fee on every payment.</p>
                 <p>Since this is a personal payment, please switch to <strong>"Friends and Family"</strong> before paying. It's free for both of us.</p>
                 <p class="pp-note">The next two steps show you exactly where to tap.</p>
             </div>
 
-            <div class="pp-step" data-step="2" hidden>
+            <div class="pp-step" data-step="3" hidden>
                 <h3>Tap the arrow next to "Goods and Services"</h3>
                 <p>On the payment screen, open the payment type selection with the arrow on the right.</p>
                 <img src="assets/images/paypal/step-1-open-payment-type.jpg" class="pp-screenshot" loading="lazy"
                     alt="PayPal payment screen with the arrow next to Goods and Services highlighted" />
             </div>
 
-            <div class="pp-step" data-step="3" hidden>
+            <div class="pp-step" data-step="4" hidden>
                 <h3>Select "Friends and Family"</h3>
                 <p>Choose <strong>"Friends and Family"</strong> (in German: <em>"Freunde und Familie"</em>), then complete the payment. Thank you!</p>
                 <img src="assets/images/paypal/step-2-friends-and-family.jpg" class="pp-screenshot" loading="lazy"
@@ -145,6 +158,34 @@
                 <button type="button" class="calendar-button pp-next" id="ppNext">Next →</button>
                 <a href="https://www.paypal.com/paypalme/luisrieke" class="calendar-button pp-next" id="ppOpen"
                     target="_blank" rel="noopener" hidden>Got it, open PayPal →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wero guide -->
+    <div class="qr-modal pp-modal" id="weroModal" role="dialog" aria-modal="true" aria-labelledby="weroModalTitle" hidden>
+        <div class="qr-modal-backdrop" id="weroModalBackdrop"></div>
+        <div class="qr-modal-content pp-modal-content">
+            <button type="button" class="qr-modal-close" id="weroModalClose" aria-label="Close">×</button>
+            <div class="pp-step">
+                <h3 id="weroModalTitle">Send me money with Wero 💶</h3>
+                <p><strong>Wero</strong> is the new European way to send money from phone to phone. It's run by
+                    European banks (the European Payments Initiative), so your money goes directly from your bank
+                    account to mine. No PayPal, no middleman.</p>
+                <p>It's <strong>free</strong> and the money arrives <strong>within seconds</strong>.</p>
+                <p><strong>How it works:</strong></p>
+                <ol class="wero-steps">
+                    <li>Open your banking app (e.g. Sparkasse, Volksbank, Deutsche Bank, Postbank, ING) and look for
+                        <strong>"Wero"</strong>. If your bank doesn't have it built in yet, use the Wero app.</li>
+                    <li>Choose "Send money" and enter my phone number:</li>
+                </ol>
+                <div class="payment-detail wero-phone">
+                    <div class="copyable-row">
+                        <span id="weroPhone" class="copyable-value">+49 XXX XXXXXXX</span>
+                        <button id="copyWeroPhone" class="copy-btn" type="button" title="Copy to clipboard">Copy</button>
+                    </div>
+                </div>
+                <p>That's it. Enter the amount and send. Thank you!</p>
             </div>
         </div>
     </div>
@@ -294,6 +335,30 @@
         .pp-next {
             margin-left: auto;
         }
+        .paypal-discouraged {
+            opacity: 0.45;
+        }
+        .paypal-discouraged:hover,
+        .paypal-discouraged:focus-visible {
+            opacity: 0.7;
+        }
+        .pp-switch {
+            margin: 0.25rem 0 0.75rem;
+            border-color: var(--accent);
+            color: var(--accent) !important;
+        }
+        .wero-steps {
+            margin: 0 0 0.75rem;
+            padding-left: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+        .wero-steps li {
+            margin-bottom: 0.4rem;
+        }
+        .wero-phone {
+            margin: 0 0 0.75rem;
+        }
     </style>
 
     <script>
@@ -331,7 +396,11 @@
             copyToClipboard(document.getElementById("bank").textContent, e.target);
         });
 
-        ["copyKey", "copyIban", "copyName", "copyBic", "copyBank"].forEach(id => {
+        document.getElementById("copyWeroPhone").addEventListener("click", (e) => {
+            copyToClipboard(document.getElementById("weroPhone").textContent.replace(/\s/g, ""), e.target);
+        });
+
+        ["copyKey", "copyIban", "copyName", "copyBic", "copyBank", "copyWeroPhone"].forEach(id => {
             document.getElementById(id).addEventListener("mouseover", (e) => resetTooltip(e.target));
         });
 
@@ -357,6 +426,7 @@
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && !qrModal.hidden) closeQrModal();
             if (e.key === "Escape" && !ppModal.hidden) closePpModal();
+            if (e.key === "Escape" && !weroModal.hidden) closeWeroModal();
         });
 
         const paypalLink = document.getElementById("paypalLink");
@@ -375,6 +445,7 @@
             ppStepCount.textContent = `Step ${step} of ${ppSteps.length}`;
             ppBack.hidden = step === 1;
             ppNext.hidden = step === ppSteps.length;
+            ppNext.textContent = step === 1 ? "Continue with PayPal anyway →" : "Next →";
             ppOpen.hidden = step !== ppSteps.length;
             (step === ppSteps.length ? ppOpen : ppNext).focus();
         }
@@ -383,11 +454,34 @@
             document.body.style.overflow = "hidden";
             showPpStep(1);
         }
-        function closePpModal() {
+        function closePpModal(restoreFocus = true) {
             ppModal.hidden = true;
             document.body.style.overflow = "";
-            paypalLink.focus();
+            if (restoreFocus) paypalLink.focus();
         }
+
+        const weroLink = document.getElementById("weroLink");
+        const weroModal = document.getElementById("weroModal");
+        const weroModalClose = document.getElementById("weroModalClose");
+
+        function openWeroModal() {
+            weroModal.hidden = false;
+            document.body.style.overflow = "hidden";
+            weroModalClose.focus();
+        }
+        function closeWeroModal() {
+            weroModal.hidden = true;
+            document.body.style.overflow = "";
+            weroLink.focus();
+        }
+
+        weroLink.addEventListener("click", openWeroModal);
+        weroModalClose.addEventListener("click", closeWeroModal);
+        document.getElementById("weroModalBackdrop").addEventListener("click", closeWeroModal);
+        document.getElementById("ppUseWero").addEventListener("click", () => {
+            closePpModal(false);
+            openWeroModal();
+        });
 
         paypalLink.addEventListener("click", (e) => {
             e.preventDefault();
@@ -395,9 +489,9 @@
         });
         ppNext.addEventListener("click", () => showPpStep(ppStep + 1));
         ppBack.addEventListener("click", () => showPpStep(ppStep - 1));
-        ppOpen.addEventListener("click", closePpModal);
-        ppModalClose.addEventListener("click", closePpModal);
-        document.getElementById("ppModalBackdrop").addEventListener("click", closePpModal);
+        ppOpen.addEventListener("click", () => closePpModal());
+        ppModalClose.addEventListener("click", () => closePpModal());
+        document.getElementById("ppModalBackdrop").addEventListener("click", () => closePpModal());
     </script>
 
 </body>

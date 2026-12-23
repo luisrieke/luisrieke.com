@@ -6,7 +6,7 @@
   <!-- HTML Meta Tags -->
   <title>Stats — Luis builds in public</title>
   <meta name="description"
-    content="All my social media numbers in one place: X, YouTube, Instagram, TikTok, Reddit and WhatsApp followers, views and engagement while building 12 startups in 12 weeks." />
+    content="All my social media numbers in one place: X, YouTube, Instagram, TikTok and Reddit followers, views and engagement while building 12 startups in 12 weeks." />
 
   <meta name="keywords"
     content="Luis Rieke, stats, social media numbers, followers, build in public, 12 startups in 12 weeks, YouTube, Instagram, TikTok, Reddit, X" />
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Stats — Luis builds in public" />
   <meta property="og:description"
-    content="All my social media numbers in one place: X, YouTube, Instagram, TikTok, Reddit and WhatsApp followers, views and engagement while building 12 startups in 12 weeks." />
+    content="All my social media numbers in one place: X, YouTube, Instagram, TikTok and Reddit followers, views and engagement while building 12 startups in 12 weeks." />
   <meta property="og:image" content="https://luisrieke.com/assets/images/og/stats.png" />
 
   <!-- Twitter Meta Tags -->
@@ -36,7 +36,7 @@
   <meta property="twitter:url" content="https://luisrieke.com/stats" />
   <meta name="twitter:title" content="Stats — Luis builds in public" />
   <meta name="twitter:description"
-    content="All my social media numbers in one place: X, YouTube, Instagram, TikTok, Reddit and WhatsApp followers, views and engagement while building 12 startups in 12 weeks." />
+    content="All my social media numbers in one place: X, YouTube, Instagram, TikTok and Reddit followers, views and engagement while building 12 startups in 12 weeks." />
   <meta name="twitter:image" content="https://luisrieke.com/assets/images/og/stats.png" />
 </head>
 
@@ -139,7 +139,6 @@
           comments: 10,
           shares: 0,
         },
-        whatsapp: { subscribers: 0 },
       },
       {
         at: "2026-09-24T11:30",
@@ -289,10 +288,6 @@
             { title: "Be excited for week two ✨", date: "2026-09-23", views: 238, likes: 20, comments: 0 },
           ],
         },
-        whatsapp: {
-          at: "2026-09-24T12:06",
-          subscribers: 4,
-        },
       },
       {
         at: "2026-12-23T19:25",
@@ -346,6 +341,15 @@
           likes: 9,
           comments: 4,
           shares: 0,
+        },
+        reddit: {
+          at: "2026-12-23T19:29",
+          followers: 0,
+          karma: 0,
+          contributions: 7,
+          redditAge: "4 y",
+          activeIn: 0,
+          achievements: 13,
         },
       },
       // { at: "2026-09-25T09:00", x: { followers: 0, posts: 0 }, instagram: { ... }, ... },
@@ -425,13 +429,8 @@
           { key: "redditAge", label: "Reddit age" },
           { key: "activeIn", label: "Active in" },
           { key: "gold", label: "Gold earned" },
+          { key: "achievements", label: "Achievements" },
         ],
-      },
-      {
-        id: "whatsapp", name: "WhatsApp newsletter", short: "WhatsApp", handle: "beta testers group", url: "https://wa.me/15553568088?text=START", color: "#25d366",
-        followersKey: "subscribers", followersLabel: "subscribers",
-        note: "Join and you’ll get every beta product link first.",
-        metrics: [],
       },
     ];
 
@@ -441,7 +440,6 @@
       youtube: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
       tiktok: '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
       reddit: '<path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>',
-      whatsapp: '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>',
     };
     const icon = (id, size = 18) =>
       `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" width="${size}" height="${size}" aria-hidden="true">${ICONS[id] || ""}</svg>`;
@@ -786,7 +784,6 @@
             <time datetime="${esc(cur.at)}">${fmtStamp(cur.at)}</time>${p.period ? ` · ${esc(p.period)}` : ""}${prev ? ` · Δ vs ${fmtDateShort(prev.at)}` : ""}
           </p>
           ${metrics ? `<div class="stats-metrics">${metrics}</div>` : ""}
-          ${p.note ? `<p class="stats-card-note">${esc(p.note)} <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Join on WhatsApp →</a></p>` : ""}
           ${top}
           ${breakdown}
         </article>`;

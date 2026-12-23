@@ -1011,12 +1011,6 @@ body:has(.calendar-booking) {
   line-height: 1.35;
 }
 
-.stats-card-note {
-  margin: 0.75rem 0 0;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
 .stats-top {
   margin-top: 0.9rem;
   border-top: 1px solid var(--border);

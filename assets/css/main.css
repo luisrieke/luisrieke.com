@@ -470,11 +470,32 @@ body:has(.calendar-booking) {
 }
 
 .startup-weeks {
-  margin-top: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.startup-weeks li {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: rgba(0, 0, 0, 0.015);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
 }
 
 .startup-weeks .week-skipped {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  font-size: 0.875rem;
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(0, 0, 0, 0.2);
   opacity: 0.55;
+}
+
+.startup-weeks .highlight a {
+  white-space: nowrap;
 }
 
 .startup-weeks .long-week {
@@ -483,7 +504,7 @@ body:has(.calendar-booking) {
 }
 
 .startup-weeks .week-note {
-  margin: 0.5rem 0 0.75rem;
+  margin: 0.5rem 0 0.3rem;
   padding: 0.65rem 0.9rem;
   font-size: 0.875rem;
   line-height: 1.5;

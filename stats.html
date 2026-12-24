@@ -492,12 +492,8 @@
       ? PLATFORMS.reduce((s, p) => s + (followersOf(p, previousFor(p.id)) ?? followersOf(p, latestFor(p.id)) ?? 0), 0)
       : null;
     const viewPlatforms = PLATFORMS.filter((p) => p.viewsKey && seriesForKey(p.id, p.viewsKey).length);
-    const viewsAt = (p, i) => {
-      const ser = seriesForKey(p.id, p.viewsKey);
-      return (ser.at(i) ?? ser.at(-1)).data[p.viewsKey];
-    };
-    const totalViews = viewPlatforms.reduce((s, p) => s + viewsAt(p, -1), 0);
-    const prevTotalViews = snapshots.length > 1 ? viewPlatforms.reduce((s, p) => s + viewsAt(p, -2), 0) : null;
+    // Views are rolling windows (7–30 days), so a delta between snapshots would read as lost views
+    const totalViews = viewPlatforms.reduce((s, p) => s + seriesForKey(p.id, p.viewsKey).at(-1).data[p.viewsKey], 0);
 
     document.getElementById("statsHero").innerHTML = `
       <div class="stats-tile">
@@ -505,8 +501,8 @@
         <span class="stats-tile-label">followers across ${PLATFORMS.length} channels</span>
       </div>
       <div class="stats-tile">
-        <span class="stats-tile-value">${compact(totalViews)}${deltaHtml(totalViews, prevTotalViews)}</span>
-        <span class="stats-tile-label">recent views on ${viewPlatforms.map((p) => p.short || p.name).join(", ")}</span>
+        <span class="stats-tile-value">${compact(totalViews)}</span>
+        <span class="stats-tile-label">views in the last 7–30 days on ${viewPlatforms.map((p) => p.short || p.name).join(", ")}</span>
       </div>`;
 
     // ─────────────────────────── chart ───────────────────────────
@@ -532,7 +528,7 @@
         }],
       },
       {
-        id: "views", label: "Views",
+        id: "views", label: "Recent views",
         series: () => PLATFORMS.filter((p) => p.viewsKey).map((p) => ({
           id: p.id, name: p.short || p.name, color: p.color,
           points: seriesFor(p.id).map((s) => ({ t: parse(s.at), v: s.data[p.viewsKey] })).filter((pt) => pt.v != null),

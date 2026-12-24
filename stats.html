@@ -93,6 +93,9 @@
     //  not check that day — the page falls back to the last snapshot
     //  that has them. If you read one platform at a different time,
     //  add `at` inside that platform object.
+    //  `views7` / `views30` are views in the last 7 / 30 days (YouTube
+    //  and TikTok report 28 days, which counts as 30). List any number
+    //  you guessed instead of reading it in `estimated` — it gets a "~".
     //  Deltas, the chart and the snapshot log are computed for you.
     // ═══════════════════════════════════════════════════════════════
     const CHALLENGE = { start: "2026-09-14", end: "2026-12-27", days: 105 };
@@ -100,9 +103,12 @@
     const SNAPSHOTS = [
       {
         at: "2026-09-22T03:00",
-        x: { followers: 193, posts: 89 },
+        x: { followers: 193, posts: 89, views7: 24800, views30: 25300, estimated: ["views7", "views30"] },
         instagram: {
           followers: 134,
+          views7: 6000,
+          views30: 8173,
+          estimated: ["views7"],
           views: 8173,
           viewers: 3695,
           nonFollowerViews: 75.8,
@@ -114,6 +120,9 @@
         },
         youtube: {
           subscribers: 16,
+          views7: 4500,
+          views30: 5763,
+          estimated: ["views7"],
           views: 5763,
           watchTimeHours: 16.5,
           newSubscribers: 14,
@@ -132,6 +141,9 @@
         },
         tiktok: {
           followers: 50,
+          views7: 5600,
+          views30: 7500,
+          estimated: ["views30"],
           likesTotal: 183,
           videoViews: 5600,
           profileViews: 64,
@@ -144,6 +156,9 @@
         at: "2026-09-24T11:30",
         x: {
           followers: 415,
+          views7: 24200,
+          views30: 26200,
+          estimated: ["views30"],
           verifiedFollowers: 183,
           posts: 101,
           impressions: 24200,
@@ -210,6 +225,9 @@
         },
         instagram: {
           followers: 147,
+          views7: 10000,
+          views30: 13398,
+          estimated: ["views7"],
           posts: 18,
           views: 13398,
           viewers: 6748,
@@ -224,6 +242,9 @@
         youtube: {
           at: "2026-09-24T12:00",
           subscribers: 21,
+          views7: 6000,
+          views30: 7804,
+          estimated: ["views7"],
           views: 7804,
           watchTimeHours: 22.3,
           newSubscribers: 20,
@@ -258,6 +279,9 @@
         tiktok: {
           at: "2026-09-24T12:00",
           followers: 54,
+          views7: 4400,
+          views30: 10000,
+          estimated: ["views30"],
           posts: 20,
           likesTotal: 242,
           videoViews: 4400,
@@ -293,6 +317,9 @@
         at: "2026-12-23T19:25",
         x: {
           followers: 451,
+          views7: 555,
+          views30: 2700,
+          estimated: ["views30"],
           verifiedFollowers: 163,
           impressions: 555,
           engagementRate: 1.8,
@@ -310,6 +337,9 @@
         instagram: {
           at: "2026-12-23T19:23",
           followers: 295,
+          views7: 1500,
+          views30: 4234,
+          estimated: ["views7"],
           posts: 73,
           views: 4234,
           viewers: 1326,
@@ -323,6 +353,9 @@
         youtube: {
           at: "2026-12-23T19:24",
           subscribers: 48,
+          views7: 220,
+          views30: 533,
+          estimated: ["views7"],
           views: 533,
           watchTimeHours: 1.4,
           topContent: [
@@ -335,6 +368,9 @@
         tiktok: {
           at: "2026-12-23T19:26",
           followers: 89,
+          views7: 355,
+          views30: 1500,
+          estimated: ["views30"],
           likesTotal: 1091,
           videoViews: 355,
           profileViews: 10,
@@ -362,7 +398,7 @@
     const PLATFORMS = [
       {
         id: "x", name: "X", handle: "@luisbu1lds", url: "https://x.com/luisbu1lds", color: "#171717",
-        followersKey: "followers", followersLabel: "followers", period: "last 7 days", viewsKey: "impressions",
+        followersKey: "followers", followersLabel: "followers", period: "last 7 days",
         topKey: "topPosts", topLabel: "posts", topUnit: "impressions", breakdownKey: "audience",
         metrics: [
           { key: "posts", label: "Posts (all time)" },
@@ -383,7 +419,7 @@
       },
       {
         id: "instagram", name: "Instagram", handle: "@luisbuildsinpublic", url: "https://www.instagram.com/luisbuildsinpublic", color: "#d62976",
-        followersKey: "followers", followersLabel: "followers", period: "last 30 days", viewsKey: "views",
+        followersKey: "followers", followersLabel: "followers", period: "last 30 days",
         metrics: [
           { key: "posts", label: "Posts (all time)" },
           { key: "views", label: "Views" },
@@ -399,7 +435,7 @@
       },
       {
         id: "youtube", name: "YouTube", handle: "@luisbuildsinpublic", url: "https://www.youtube.com/@luisbuildsinpublic", color: "#e02424",
-        followersKey: "subscribers", followersLabel: "subscribers", period: "last 28 days", viewsKey: "views", topKey: "topContent",
+        followersKey: "subscribers", followersLabel: "subscribers", period: "last 28 days", topKey: "topContent",
         metrics: [
           { key: "views", label: "Views" },
           { key: "watchTimeHours", label: "Watch time", fmt: hours, unit: " h" },
@@ -408,7 +444,7 @@
       },
       {
         id: "tiktok", name: "TikTok", handle: "@luisbuildsinpublic", url: "https://www.tiktok.com/@luisbuildsinpublic", color: "#0ea5a4",
-        followersKey: "followers", followersLabel: "followers", period: "last 7 days", viewsKey: "videoViews",
+        followersKey: "followers", followersLabel: "followers", period: "last 7 days",
         topKey: "topVideos", topLabel: "videos", topPeriod: "all time",
         metrics: [
           { key: "posts", label: "Posts (all time)" },
@@ -491,19 +527,31 @@
     const prevTotalFollowers = snapshots.length > 1
       ? PLATFORMS.reduce((s, p) => s + (followersOf(p, previousFor(p.id)) ?? followersOf(p, latestFor(p.id)) ?? 0), 0)
       : null;
-    const viewPlatforms = PLATFORMS.filter((p) => p.viewsKey && seriesForKey(p.id, p.viewsKey).length);
-    // Views are rolling windows (7–30 days), so a delta between snapshots would read as lost views
-    const totalViews = viewPlatforms.reduce((s, p) => s + seriesForKey(p.id, p.viewsKey).at(-1).data[p.viewsKey], 0);
+    const VIEW_WINDOWS = [
+      { key: "views7", label: "last 7 days" },
+      { key: "views30", label: "last 30 days" },
+    ];
+    const isEstimate = (snap, key) => !!snap?.data.estimated?.includes(key);
+    const viewsTile = ({ key, label }) => {
+      const parts = PLATFORMS.map((p) => ({ p, snap: seriesForKey(p.id, key).at(-1) })).filter((x) => x.snap);
+      const total = parts.reduce((sum, x) => sum + x.snap.data[key], 0);
+      const anyEst = parts.some((x) => isEstimate(x.snap, key));
+      const breakdown = parts.map(({ p, snap }) =>
+        `${esc(p.short || p.name)} ${isEstimate(snap, key) ? "~" : ""}${compact(snap.data[key])}`).join(" · ");
+      return `
+      <div class="stats-tile">
+        <span class="stats-tile-value">${anyEst ? "~" : ""}${compact(total)}</span>
+        <span class="stats-tile-label">views in the ${label}</span>
+        <span class="stats-tile-breakdown">${breakdown}</span>
+      </div>`;
+    };
 
     document.getElementById("statsHero").innerHTML = `
-      <div class="stats-tile">
+      <div class="stats-tile stats-tile-wide">
         <span class="stats-tile-value">${nf.format(totalFollowers)}${deltaHtml(totalFollowers, prevTotalFollowers)}</span>
         <span class="stats-tile-label">followers across ${PLATFORMS.length} channels</span>
       </div>
-      <div class="stats-tile">
-        <span class="stats-tile-value">${compact(totalViews)}</span>
-        <span class="stats-tile-label">views in the last 7–30 days on ${viewPlatforms.map((p) => p.short || p.name).join(", ")}</span>
-      </div>`;
+      ${VIEW_WINDOWS.map(viewsTile).join("")}`;
 
     // ─────────────────────────── chart ───────────────────────────
     const CHART_METRICS = [
@@ -528,10 +576,17 @@
         }],
       },
       {
-        id: "views", label: "Recent views",
-        series: () => PLATFORMS.filter((p) => p.viewsKey).map((p) => ({
+        id: "views7", label: "Views (7 days)",
+        series: () => PLATFORMS.map((p) => ({
           id: p.id, name: p.short || p.name, color: p.color,
-          points: seriesFor(p.id).map((s) => ({ t: parse(s.at), v: s.data[p.viewsKey] })).filter((pt) => pt.v != null),
+          points: seriesForKey(p.id, "views7").map((s) => ({ t: parse(s.at), v: s.data.views7 })),
+        })),
+      },
+      {
+        id: "views30", label: "Views (30 days)",
+        series: () => PLATFORMS.map((p) => ({
+          id: p.id, name: p.short || p.name, color: p.color,
+          points: seriesForKey(p.id, "views30").map((s) => ({ t: parse(s.at), v: s.data.views30 })),
         })),
       },
     ];
@@ -828,8 +883,8 @@
       <li><a class="linktree-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${icon(p.id, 20)} ${esc(p.name)}</a></li>`).join("");
 
     document.getElementById("statsFootnote").textContent =
-      `Numbers are copied by hand from each platform's analytics. Each card shows the exact time it was read. ` +
-      `Time ranges differ per platform and are noted on each card. No API, no automation — just building in public.`;
+      `Numbers are copied by hand from each platform's analytics (older X view windows are added up from my posts' impressions). Each card shows the exact time it was read. ` +
+      `Time ranges differ per platform and are noted on each card; numbers marked ~ are estimates. Just building in public.`;
   </script>
 </body>
 

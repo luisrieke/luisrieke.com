@@ -16,7 +16,7 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-24" />
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,7 +98,7 @@
     //  you guessed instead of reading it in `estimated` — it gets a "~".
     //  Deltas, the chart and the snapshot log are computed for you.
     // ═══════════════════════════════════════════════════════════════
-    const CHALLENGE = { start: "2026-09-14", end: "2026-12-27", days: 105 };
+    const CHALLENGE = { start: "2026-09-14", end: "2026-12-27", days: 105, startups: 12, shipped: 8 };
 
     const SNAPSHOTS = [
       {
@@ -657,10 +657,14 @@
     };
 
     document.getElementById("statsHero").innerHTML = `
-      <div class="stats-tile stats-tile-wide">
+      <div class="stats-tile">
         <span class="stats-tile-value">${nf.format(totalFollowers)}${deltaHtml(totalFollowers, prevTotalFollowers)}</span>
         <span class="stats-tile-label">followers across ${PLATFORMS.length} channels</span>
       </div>
+      <a class="stats-tile stats-tile-link" href="/12-startups-in-12-weeks">
+        <span class="stats-tile-value">${CHALLENGE.shipped}<span class="stats-tile-of"> / ${CHALLENGE.startups}</span></span>
+        <span class="stats-tile-label">startups shipped so far</span>
+      </a>
       ${VIEW_WINDOWS.map(viewsTile).join("")}`;
 
     // ─────────────────────────── chart ───────────────────────────

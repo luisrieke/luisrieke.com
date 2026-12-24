@@ -655,8 +655,19 @@ body:has(.calendar-booking) {
   line-height: 1.4;
 }
 
-.stats-tile-wide {
-  grid-column: 1 / -1;
+a.stats-tile-link {
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+a.stats-tile-link:hover {
+  border-color: var(--text-muted);
+}
+
+.stats-tile-of {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .stats-tile-breakdown {

@@ -96,6 +96,8 @@
     //  `views7` / `views30` are views in the last 7 / 30 days (YouTube
     //  and TikTok report 28 days, which counts as 30). List any number
     //  you guessed instead of reading it in `estimated` — it gets a "~".
+    //  If a platform's numbers cover a different window than usual, set
+    //  `period` inside it; deltas against other windows are then hidden.
     //  Deltas, the chart and the snapshot log are computed for you.
     // ═══════════════════════════════════════════════════════════════
     const CHALLENGE = { start: "2026-09-14", end: "2026-12-27", days: 105, startups: 12, shipped: 8 };
@@ -483,6 +485,31 @@
           ],
         },
       },
+      {
+        at: "2026-12-25T16:58",
+        x: {
+          period: "last 28 days",
+          followers: 466,
+          verifiedFollowers: 175,
+          activeFollowers: 340,
+          verifiedHomeViews90: 1900,
+          views7: 1400,
+          views30: 3713,
+          estimated: ["views7"],
+          impressions: 3713,
+          engagementRate: 4.6,
+          engagements: 174,
+          profileVisits: 34,
+          replies: 32,
+          likes: 99,
+          reposts: 4,
+          bookmarks: 5,
+          shares: 0,
+          topPosts: [
+            { title: "2026 was wild and honestly pretty messy. Quit my job at Finanzguru to build 12 startups in 12 weeks. …", date: "2026-12-24", views: 517, likes: 14, replies: 11, reposts: 1 },
+          ],
+        },
+      },
       // { at: "2026-09-25T09:00", x: { followers: 0, posts: 0 }, instagram: { ... }, ... },
     ];
 
@@ -496,8 +523,10 @@
         followersKey: "followers", followersLabel: "followers", period: "last 7 days",
         topKey: "topPosts", topLabel: "posts", topUnit: "impressions", breakdownKey: "audience",
         metrics: [
-          { key: "posts", label: "Posts (all time)" },
-          { key: "verifiedFollowers", label: "Verified followers" },
+          { key: "posts", label: "Posts (all time)", lifetime: true },
+          { key: "verifiedFollowers", label: "Verified followers", lifetime: true },
+          { key: "activeFollowers", label: "Active followers (24 h)", lifetime: true },
+          { key: "verifiedHomeViews90", label: "Verified home views (90 days)", lifetime: true },
           { key: "impressions", label: "Impressions" },
           { key: "engagementRate", label: "Engagement rate", fmt: pct, unit: "pp" },
           { key: "engagements", label: "Interactions" },
@@ -883,9 +912,11 @@
     document.getElementById("statsPlatforms").innerHTML = PLATFORMS.map((p) => {
       const cur = latestFor(p.id), prev = previousFor(p.id);
       if (!cur) return "";
+      const period = cur.data.period || p.period;
+      const sameWindow = (prev?.data.period || p.period) === period;
       const metrics = p.metrics.map((m) => `
         <div class="stats-metric">
-          <span class="stats-metric-value">${fmtValue(m, cur.data[m.key])}${deltaHtml(cur.data[m.key], prev?.data[m.key], m.unit)}</span>
+          <span class="stats-metric-value">${fmtValue(m, cur.data[m.key])}${m.lifetime || sameWindow ? deltaHtml(cur.data[m.key], prev?.data[m.key], m.unit) : ""}</span>
           <span class="stats-metric-label">${esc(m.label)}</span>
         </div>`).join("");
 
@@ -903,7 +934,7 @@
 
       const top = topList ? `
         <details class="stats-top">
-          <summary>Top ${topList.length} ${esc(p.topLabel || "videos")} (${esc(p.topPeriod || p.period || "recent")})</summary>
+          <summary>${topList.length === 1 ? `Top ${esc((p.topLabel || "videos").replace(/s$/, ""))}` : `Top ${topList.length} ${esc(p.topLabel || "videos")}`} (${esc(p.topPeriod || period || "recent")})</summary>
           <ol class="stats-top-list">
             ${topList.map((v) => `
               <li>
@@ -916,7 +947,7 @@
       const groups = p.breakdownKey && cur.data[p.breakdownKey];
       const breakdown = groups ? `
         <details class="stats-top">
-          <summary>Audience (${esc(p.period || "recent")})</summary>
+          <summary>Audience (${esc(period || "recent")})</summary>
           <div class="stats-breakdown">
             ${groups.map((g) => `
               <div class="stats-breakdown-group">
@@ -946,7 +977,7 @@
             </div>
           </div>
           <p class="stats-card-period">
-            <time datetime="${esc(cur.at)}">${fmtStamp(cur.at)}</time>${p.period ? ` · ${esc(p.period)}` : ""}${prev ? ` · Δ vs ${fmtDateShort(prev.at)}` : ""}
+            <time datetime="${esc(cur.at)}">${fmtStamp(cur.at)}</time>${period ? ` · ${esc(period)}` : ""}${prev ? ` · Δ vs ${fmtDateShort(prev.at)}` : ""}
           </p>
           ${metrics ? `<div class="stats-metrics">${metrics}</div>` : ""}
           ${top}
